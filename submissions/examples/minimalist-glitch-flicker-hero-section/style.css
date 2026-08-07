@@ -1,0 +1,300 @@
+/* ==========================================
+   CSS VARIABLES
+========================================== */
+
+:root{
+    --bg:#f8fafc;
+    --surface:#ffffff;
+    --primary:#2563eb;
+    --secondary:#38bdf8;
+    --text:#0f172a;
+    --muted:#64748b;
+    --border:#dbe3ea;
+    --transition:.35s ease;
+}
+
+/* ==========================================
+   RESET
+========================================== */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:2rem;
+}
+
+.hero-content{
+    max-width:760px;
+    text-align:center;
+}
+
+/* ==========================================
+   TAG
+========================================== */
+
+.hero-tag{
+    display:inline-block;
+    padding:.45rem .9rem;
+    border-radius:999px;
+    background:#eff6ff;
+    color:var(--primary);
+    font-weight:700;
+    font-size:.85rem;
+    margin-bottom:1.5rem;
+}
+
+/* ==========================================
+   GLITCH TITLE
+========================================== */
+
+.glitch-title{
+
+    position:relative;
+
+    display:inline-block;
+
+    font-size:clamp(2.8rem,6vw,5rem);
+
+    font-weight:800;
+
+    line-height:1.1;
+
+    margin-bottom:1.5rem;
+}
+
+.glitch-title::before,
+.glitch-title::after{
+
+    content:attr(data-text);
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+.glitch-title::before{
+
+    color:#38bdf8;
+
+    transform:translate(-2px,0);
+
+    animation:glitchLeft 2.8s infinite;
+
+}
+
+.glitch-title::after{
+
+    color:#ef4444;
+
+    transform:translate(2px,0);
+
+    animation:glitchRight 2.8s infinite;
+
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.hero-description{
+
+    max-width:650px;
+
+    margin:0 auto 2rem;
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+    font-size:1.05rem;
+
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.hero-actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:1rem;
+
+    flex-wrap:wrap;
+
+}
+
+.btn{
+
+    text-decoration:none;
+
+    padding:1rem 1.8rem;
+
+    border-radius:999px;
+
+    font-weight:600;
+
+    transition:
+        transform var(--transition),
+        background var(--transition);
+
+}
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+.btn-secondary{
+
+    border:2px solid var(--primary);
+
+    color:var(--primary);
+
+}
+
+.btn:hover,
+.btn:focus-visible{
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+   GLITCH ANIMATION
+========================================== */
+
+@keyframes glitchLeft{
+
+    0%,90%,100%{
+        opacity:0;
+        transform:translate(0);
+    }
+
+    92%{
+        opacity:.7;
+        transform:translate(-3px,-2px);
+    }
+
+    94%{
+        opacity:.4;
+        transform:translate(3px,2px);
+    }
+
+    96%{
+        opacity:.7;
+        transform:translate(-2px,1px);
+    }
+
+}
+
+@keyframes glitchRight{
+
+    0%,90%,100%{
+        opacity:0;
+        transform:translate(0);
+    }
+
+    91%{
+        opacity:.7;
+        transform:translate(3px,2px);
+    }
+
+    95%{
+        opacity:.5;
+        transform:translate(-3px,-1px);
+    }
+
+    97%{
+        opacity:.7;
+        transform:translate(2px,-2px);
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:640px){
+
+.hero{
+
+    padding:1.5rem;
+
+}
+
+.hero-description{
+
+    font-size:1rem;
+
+}
+
+.hero-actions{
+
+    flex-direction:column;
+
+}
+
+.btn{
+
+    width:100%;
+
+}
+
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+*,
+*::before,
+*::after{
+
+    animation:none !important;
+
+    transition:none !important;
+
+    scroll-behavior:auto;
+
+}
+
+.glitch-title::before,
+.glitch-title::after{
+
+    display:none;
+
+}
+
+}
