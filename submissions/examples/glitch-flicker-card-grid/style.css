@@ -1,0 +1,315 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ease-bg: #080b12;
+    --ease-surface: #111722;
+    --ease-border: #273244;
+    --ease-text: #f8fafc;
+    --ease-muted: #94a3b8;
+    --ease-primary: #22d3ee;
+    --ease-secondary: #8b5cf6;
+    --ease-success: #34d399;
+    --ease-radius: 18px;
+}
+
+body {
+    min-height: 100vh;
+    padding: 60px 24px;
+    color: var(--ease-text);
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(34, 211, 238, 0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(139, 92, 246, 0.08),
+            transparent 30%
+        ),
+        var(--ease-bg);
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+.tech-showcase {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+}
+
+.showcase-header {
+    max-width: 650px;
+    margin-bottom: 42px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--ease-primary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+.showcase-header h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.05;
+}
+
+.showcase-header p {
+    color: var(--ease-muted);
+    line-height: 1.7;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.glitch-card {
+    position: relative;
+    min-height: 260px;
+    padding: 28px;
+    overflow: hidden;
+
+    background: var(--ease-surface);
+    border: 1px solid var(--ease-border);
+    border-radius: var(--ease-radius);
+
+    transition:
+        transform 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+
+/* Glitch layers */
+.glitch-card::before,
+.glitch-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.glitch-card::before {
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0 35%,
+            rgba(34, 211, 238, 0.12) 36% 38%,
+            transparent 39% 62%,
+            rgba(139, 92, 246, 0.12) 63% 65%,
+            transparent 66%
+        );
+    mix-blend-mode: screen;
+}
+
+.glitch-card::after {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 4px,
+            rgba(255, 255, 255, 0.025) 5px,
+            transparent 6px
+        );
+}
+
+/* Flicker animation */
+.glitch-card:nth-child(1)::before {
+    animation: glitch-flicker 4s infinite;
+}
+
+.glitch-card:nth-child(2)::before {
+    animation: glitch-flicker 4s 0.7s infinite;
+}
+
+.glitch-card:nth-child(3)::before {
+    animation: glitch-flicker 4s 1.4s infinite;
+}
+
+.glitch-card:nth-child(4)::before {
+    animation: glitch-flicker 4s 2.1s infinite;
+}
+
+.glitch-card:nth-child(5)::before {
+    animation: glitch-flicker 4s 2.8s infinite;
+}
+
+.glitch-card:nth-child(6)::before {
+    animation: glitch-flicker 4s 3.5s infinite;
+}
+
+.glitch-card::after {
+    animation: scan-flicker 5s linear infinite;
+}
+
+.glitch-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--ease-primary);
+    box-shadow:
+        0 0 0 1px rgba(34, 211, 238, 0.15),
+        0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+.card-index {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+
+    color: var(--ease-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+
+    color: var(--ease-primary);
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    border-radius: 12px;
+
+    font-size: 1.35rem;
+
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.glitch-card:hover .card-icon {
+    transform: scale(1.08) rotate(-3deg);
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.18);
+}
+
+.glitch-card h2 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.glitch-card p {
+    min-height: 72px;
+    color: var(--ease-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.card-status {
+    display: inline-flex;
+    margin-top: 20px;
+    padding: 5px 9px;
+
+    color: var(--ease-success);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 999px;
+
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+@keyframes glitch-flicker {
+    0%,
+    88%,
+    100% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+
+    89% {
+        opacity: 0.8;
+        transform: translateX(-3px);
+    }
+
+    90% {
+        opacity: 0;
+        transform: translateX(4px);
+    }
+
+    91% {
+        opacity: 0.55;
+        transform: translateX(-2px);
+    }
+
+    92% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scan-flicker {
+    0%,
+    94%,
+    100% {
+        opacity: 0;
+    }
+
+    95%,
+    97% {
+        opacity: 0.35;
+    }
+
+    96% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 40px 16px;
+    }
+
+    .showcase-header {
+        margin-bottom: 30px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .glitch-card {
+        min-height: 240px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+    }
+
+    .glitch-card:hover {
+        transform: none;
+    }
+
+    .glitch-card::before,
+    .glitch-card::after {
+        display: none;
+    }
+}
