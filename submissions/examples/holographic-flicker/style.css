@@ -1,0 +1,514 @@
+:root {
+  --holo-bg: #07111f;
+  --holo-surface: rgba(255, 255, 255, 0.08);
+  --holo-border: rgba(255, 255, 255, 0.18);
+  --holo-text: #f5f7ff;
+  --holo-muted: rgba(245, 247, 255, 0.68);
+
+  --holo-cyan: #54f5ff;
+  --holo-blue: #658cff;
+  --holo-pink: #ff65c7;
+  --holo-purple: #a96cff;
+
+  --holo-radius: 24px;
+  --holo-transition: 280ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  color: var(--holo-text);
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(84, 245, 255, 0.12),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(255, 101, 199, 0.12),
+      transparent 32%
+    ),
+    var(--holo-bg);
+}
+
+button {
+  font: inherit;
+}
+
+.demo-page {
+  min-height: 100vh;
+
+  display: grid;
+  place-items: center;
+
+  padding: 48px 20px;
+}
+
+.demo-section {
+  width: min(100%, 760px);
+
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  opacity: 0.65;
+}
+
+.demo-section h1 {
+  margin: 0;
+
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+
+.demo-description {
+  max-width: 580px;
+
+  margin: 18px auto 42px;
+
+  color: var(--holo-muted);
+
+  line-height: 1.7;
+}
+
+
+/* ---------------------------------
+   Holographic Glass Card
+---------------------------------- */
+
+.holo-card {
+  position: relative;
+
+  isolation: isolate;
+
+  width: min(100%, 560px);
+
+  margin-inline: auto;
+
+  overflow: hidden;
+
+  border:
+    1px solid var(--holo-border);
+
+  border-radius: var(--holo-radius);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.035)
+    );
+
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transform: translateZ(0);
+
+  transition:
+    transform var(--holo-transition),
+    box-shadow var(--holo-transition);
+}
+
+.holo-card:hover {
+  transform: translateY(-6px) translateZ(0);
+
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.5),
+    0 0 45px rgba(84, 245, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+
+/* ---------------------------------
+   Holographic Light
+---------------------------------- */
+
+.holo-glow {
+  position: absolute;
+
+  z-index: -2;
+
+  inset: -50%;
+
+  pointer-events: none;
+
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent,
+      var(--holo-cyan),
+      var(--holo-blue),
+      var(--holo-purple),
+      var(--holo-pink),
+      var(--holo-cyan),
+      transparent
+    );
+
+  filter: blur(30px);
+
+  opacity: 0.2;
+
+  animation:
+    holographic-rotate 9s linear infinite,
+    holographic-flicker 5s steps(1, end) infinite;
+
+  transform: translateZ(0);
+}
+
+
+/* ---------------------------------
+   Holographic Surface
+---------------------------------- */
+
+.holo-card::before {
+  content: "";
+
+  position: absolute;
+
+  z-index: -1;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      115deg,
+      transparent 15%,
+      rgba(84, 245, 255, 0.16) 35%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 101, 199, 0.14) 65%,
+      transparent 85%
+    );
+
+  background-size: 220% 100%;
+
+  mix-blend-mode: screen;
+
+  opacity: 0.5;
+
+  animation:
+    holographic-sweep 6s ease-in-out infinite;
+
+  transform: translateZ(0);
+}
+
+
+/* ---------------------------------
+   Flicker Layer
+---------------------------------- */
+
+.holo-noise {
+  position: absolute;
+
+  z-index: 1;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 2px,
+      rgba(255, 255, 255, 0.018) 3px,
+      transparent 4px
+    );
+
+  opacity: 0.35;
+
+  mix-blend-mode: overlay;
+
+  animation:
+    holographic-noise 180ms steps(2, end) infinite;
+}
+
+
+/* ---------------------------------
+   Content
+---------------------------------- */
+
+.holo-content {
+  position: relative;
+
+  z-index: 2;
+
+  padding: clamp(28px, 6vw, 48px);
+
+  text-align: left;
+}
+
+.holo-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 12px;
+
+  border:
+    1px solid rgba(84, 245, 255, 0.3);
+
+  border-radius: 999px;
+
+  background:
+    rgba(84, 245, 255, 0.08);
+
+  color: var(--holo-cyan);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+}
+
+.holo-content h2 {
+  margin: 22px 0 12px;
+
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+
+  line-height: 1.1;
+}
+
+.holo-content p {
+  margin: 0;
+
+  color: var(--holo-muted);
+
+  line-height: 1.7;
+}
+
+
+/* ---------------------------------
+   Status
+---------------------------------- */
+
+.holo-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 24px;
+
+  color: rgba(245, 247, 255, 0.78);
+
+  font-size: 0.85rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+
+  flex: 0 0 8px;
+
+  border-radius: 50%;
+
+  background: var(--holo-cyan);
+
+  box-shadow:
+    0 0 8px var(--holo-cyan),
+    0 0 18px rgba(84, 245, 255, 0.55);
+
+  animation: status-pulse 1.8s ease-in-out infinite;
+}
+
+
+/* ---------------------------------
+   Button
+---------------------------------- */
+
+.holo-button {
+  position: relative;
+
+  margin-top: 28px;
+
+  padding: 12px 20px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 12px;
+
+  background:
+    rgba(255, 255, 255, 0.08);
+
+  color: var(--holo-text);
+
+  cursor: pointer;
+
+  transition:
+    background var(--holo-transition),
+    border-color var(--holo-transition),
+    transform var(--holo-transition),
+    box-shadow var(--holo-transition);
+}
+
+.holo-button:hover {
+  background:
+    rgba(84, 245, 255, 0.12);
+
+  border-color:
+    rgba(84, 245, 255, 0.45);
+
+  box-shadow:
+    0 0 24px rgba(84, 245, 255, 0.14);
+
+  transform: translateY(-2px);
+}
+
+.holo-button:focus-visible {
+  outline: 2px solid var(--holo-cyan);
+  outline-offset: 4px;
+}
+
+
+/* ---------------------------------
+   Animations
+---------------------------------- */
+
+@keyframes holographic-rotate {
+  from {
+    transform: rotate(0deg) translateZ(0);
+  }
+
+  to {
+    transform: rotate(360deg) translateZ(0);
+  }
+}
+
+@keyframes holographic-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+
+  50% {
+    background-position: 0% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes holographic-flicker {
+  0%,
+  12%,
+  14%,
+  48%,
+  50%,
+  82%,
+  84%,
+  100% {
+    opacity: 0.2;
+  }
+
+  13%,
+  49%,
+  83% {
+    opacity: 0.34;
+  }
+}
+
+@keyframes holographic-noise {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  25% {
+    transform: translate3d(-1px, 1px, 0);
+  }
+
+  50% {
+    transform: translate3d(1px, -1px, 0);
+  }
+
+  75% {
+    transform: translate3d(1px, 1px, 0);
+  }
+
+  100% {
+    transform: translate3d(-1px, -1px, 0);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+
+/* ---------------------------------
+   Reduced Motion
+---------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .holo-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ---------------------------------
+   Responsive
+---------------------------------- */
+
+@media (max-width: 520px) {
+  .demo-page {
+    padding: 32px 16px;
+  }
+
+  .holo-content {
+    padding: 28px 22px;
+  }
+
+  .holo-card {
+    border-radius: 20px;
+  }
+}
